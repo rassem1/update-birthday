@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf6ee;
+    --blush: #e8c4b8;
+    --rose: #c97d6e;
+    --deep: #6b3d3d;
+    --gold: #d4a853;
+    --dark: #2a1a1a;
+    --text: #4a2c2c;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 60px 20px 30px;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blush), var(--rose), var(--gold), var(--rose), var(--blush));
+  }
+  .hearts-row {
+    font-size: 1.2rem;
+    letter-spacing: 6px;
+    color: var(--rose);
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+  .couple-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--deep);
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+  .couple-name span {
+    color: var(--rose);
+    font-style: italic;
+  }
+  .subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 10px;
+  }
+
+  /* ── EDITABLE TITLE ── */
+  .edit-hint {
+    font-size: 0.72rem;
+    color: var(--rose);
+    opacity: 0.6;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* ── MESSAGE SECTION ── */
+  .message-section {
+    max-width: 620px;
+    margin: 40px auto;
+    padding: 0 24px;
+    text-align: center;
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--blush);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.5;
+  }
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    line-height: 1.8;
+    color: var(--deep);
+    font-style: italic;
+    min-height: 60px;
+    outline: none;
+    border: 2px dashed transparent;
+    border-radius: 8px;
+    padding: 12px;
+    transition: border 0.2s;
+    cursor: text;
+    word-break: break-word;
+  }
+  .message-text:focus {
+    border-color: var(--blush);
+    background: rgba(232,196,184,0.08);
+  }
+  .message-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--blush);
+    opacity: 0.6;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 360px;
+    margin: 30px auto;
+    padding: 0 24px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--blush); opacity: 0.5; }
+  .divider-icon { color: var(--rose); font-size: 1rem; }
+
+  /* ── SCROLLING IMAGE STRIP ── */
+  .gallery-wrapper {
+    overflow: hidden;
+    padding: 16px 0;
+    position: relative;
+  }
+  .gallery-wrapper::before,
+  .gallery-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .gallery-wrapper::before { left: 0; background: linear-gradient(90deg, var(--cream), transparent); }
+  .gallery-wrapper::after  { right: 0; background: linear-gradient(-90deg, var(--cream), transparent); }
+
+  .gallery-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: scroll-left 30s linear infinite;
+  }
+  .gallery-track:hover { animation-play-state: paused; }
+
+  @keyframes scroll-left {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .gallery-item {
+    width: 220px;
+    height: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 8px 30px rgba(107,61,61,0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .gallery-item:hover {
+    transform: scale(1.04) translateY(-4px);
+    box-shadow: 0 16px 40px rgba(107,61,61,0.25);
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(107,61,61,0.5) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .overlay-label {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* ── ADD IMAGE CARD ── */
+  .add-card {
+    width: 220px;
+    height: 280px;
+    border-radius: 16px;
+    border: 2px dashed var(--blush);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    color: var(--rose);
+    background: rgba(232,196,184,0.1);
+  }
+  .add-card:hover {
+    background: rgba(232,196,184,0.25);
+    border-color: var(--rose);
+  }
+  .add-card .plus { font-size: 2.5rem; line-height: 1; font-weight: 300; }
+  .add-card .add-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── VERTICAL GRID GALLERY ── */
+  .grid-section {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .photo-grid .photo-cell {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: var(--blush);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(107,61,61,0.1);
+  }
+  .photo-cell img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .photo-cell:hover img { transform: scale(1.08); }
+  .photo-cell.add-cell {
+    border: 2px dashed var(--blush);
+    background: rgba(232,196,184,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--rose);
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .photo-cell.add-cell:hover { background: rgba(232,196,184,0.25); }
+  .photo-cell .remove-btn {
+    position: absolute;
+    top: 6px; right: 6px;
+    background: rgba(107,61,61,0.8);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .photo-cell:hover .remove-btn { display: flex; }
+
+  /* ── COUNTDOWN ── */
+  .countdown-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #6b3d3d 0%, #4a2020 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .countdown-section::before {
+    content: '♥';
+    position: absolute;
+    font-size: 300px;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .countdown-label {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 12px;
+  }
+  .countdown-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    margin-bottom: 30px;
+    color: #fff;
+  }
+  .countdown-digits {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .digit-block { text-align: center; }
+  .digit-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    min-width: 70px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 8px 16px;
+  }
+  .digit-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-top: 6px;
+    display: block;
+  }
+  .countdown-date-input {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .countdown-date-input label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+  .countdown-date-input input[type="date"] {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(232,196,184,0.3);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    outline: none;
+  }
+  .countdown-date-input input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    color: var(--rose);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,10,10,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .lightbox.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 24px;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .lightbox-close:hover { opacity: 1; }
+
+  /* ── EDITOR TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(232,196,184,0.15);
+    border-bottom: 1px solid rgba(201,125,110,0.15);
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    background: #fff;
+    border: 1px solid var(--blush);
+    color: var(--deep);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .toolbar button:hover {
+    background: var(--rose);
+    color: #fff;
+    border-color: var(--rose);
+  }
+  .toolbar-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    align-self: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border: 2px dashed transparent;
+    border-radius: 6px;
+    padding: 4px 8px;
+    transition: border 0.2s, background 0.2s;
+  }
+  [contenteditable="true"]:focus {
+    border-color: var(--blush);
+    background: rgba(232,196,184,0.1);
+  }
+  [contenteditable="true"]:hover:not(:focus) {
+    border-color: rgba(201,125,110,0.3);
+  }
+
+  input[type="file"] { display: none; }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item, .add-card { width: 160px; height: 210px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <span class="toolbar-label">✏️ Edit Mode — click any text to change it</span>
+  <button onclick="document.getElementById('gridUpload').click()">+ Add Photo</button>
+  <button onclick="document.getElementById('stripUpload').click()">+ Add to Strip</button>
+  <button onclick="shareOrCopy()">Share 🔗</button>
+</div>
+
+<input type="file" id="gridUpload" accept="image/*" multiple onchange="addToGrid(event)">
+<input type="file" id="stripUpload" accept="image/*" multiple onchange="addToStrip(event)">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="hearts-row">♥ ♥ ♥</div>
+  <h1 class="couple-name">
+    <span contenteditable="true" data-placeholder="Name 1">add text</span>
+    &amp;
+    <span contenteditable="true" data-placeholder="Name 2">add text</span>
+  </h1>
+  <p class="subtitle" contenteditable="true">Our Story</p>
+  <p class="edit-hint">Click any text to edit</p>
+</header>
+
+<!-- MESSAGE -->
+<section class="message-section">
+  <span class="quote-mark">"</span>
+  <p class="message-text" contenteditable="true" data-placeholder="Write your message here... tell your story, your love, your memories.">
+    .
+  </p>
+</section>
+
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">♥</span><div class="divider-line"></div></div>
+
+<!-- SCROLLING STRIP -->
+<div class="gallery-wrapper">
+  <div class="gallery-track" id="galleryTrack">
+    <!-- demo cards with placeholder colors -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=500&fit=crop" alt="Memory 1">
+      <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Our first memory</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=400&h=500&fit=crop" alt="Memory 2">
+      <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Always together</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=500&fit=crop" alt="Memory 3">
+      <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Forever & always</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=400&h=500&fit=crop" alt="Memory 4">
+      <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Our adventures</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=500&fit=crop" alt="Memory 5">
+      <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Pure love</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">♥</span><div class="divider-line"></div></div>
+
+<!-- PHOTO GRID -->
+<section class="grid-section">
+  <h2 class="section-label" contenteditable="true">add text </h2>
+  <div class="photo-grid" id="photoGrid">
+    <div class="photo-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=400&fit=crop" alt="">
+      <button class="remove-btn" onclick="removeCell(event,this)">×</button>
+    </div>
+    <div class="photo-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=400&h=400&fit=crop" alt="">
+      <button class="remove-btn" onclick="removeCell(event,this)">×</button>
+    </div>
+    <div class="photo-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=400&fit=crop" alt="">
+      <button class="remove-btn" onclick="removeCell(event,this)">×</button>
+    </div>
+    <div class="photo-cell add-cell" onclick="document.getElementById('gridUpload').click()">
+      <span style="font-size:2rem;line-height:1">+</span>
+      <span style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase">Add Photo</span>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <p class="countdown-label">Counting Every Moment</p>
+  <h2 class="countdown-title" contenteditable="true">Until Our Anniversary 💛</h2>
+  <div class="countdown-digits">
+    <div class="digit-block"><span class="digit-number" id="cd-days">000</span><span class="digit-label">Days</span></div>
+    <div class="digit-block"><span class="digit-number" id="cd-hrs">00</span><span class="digit-label">Hours</span></div>
+    <div class="digit-block"><span class="digit-number" id="cd-min">00</span><span class="digit-label">Minutes</span></div>
+    <div class="digit-block"><span class="digit-number" id="cd-sec">00</span><span class="digit-label">Seconds</span></div>
+  </div>
+  <div class="countdown-date-input">
+    <label for="targetDate">Target Date:</label>
+    <input type="date" id="targetDate" onchange="saveDate()">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="divider" style="margin-bottom:20px"><div class="divider-line" style="background:rgba(232,196,184,0.2)"></div><span class="divider-icon">♥</span><div class="divider-line" style="background:rgba(232,196,184,0.2)"></div></div>
+  Made with love &nbsp;♥&nbsp; <span contenteditable="true">Your Names Here</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  /* ── COUNTDOWN ── */
+  let targetDate = localStorage.getItem('coupleTarget') || '2026-11-11';
+  const dateInput = document.getElementById('targetDate');
+  dateInput.value = targetDate;
+
+  function tick() {
+    const now = new Date();
+    const target = new Date(targetDate + 'T00:00:00');
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(3,'0');
+    document.getElementById('cd-hrs').textContent  = String(h).padStart(2,'0');
+    document.getElementById('cd-min').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-sec').textContent  = String(s).padStart(2,'0');
+  }
+  function saveDate() {
+    targetDate = dateInput.value;
+    localStorage.setItem('coupleTarget', targetDate);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ── LIGHTBOX ── */
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    if (!img) return;
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox(); });
+
+  /* ── ADD TO GRID ── */
+  function addToGrid(e) {
+    const grid = document.getElementById('photoGrid');
+    const addCell = grid.querySelector('.add-cell');
+    [...e.target.files].forEach(file => {
+      const url = URL.createObjectURL(file);
+      const cell = document.createElement('div');
+      cell.className = 'photo-cell';
+      cell.onclick = () => openLightbox(cell);
+      cell.innerHTML = `<img src="${url}" alt=""><button class="remove-btn" onclick="removeCell(event,this)">×</button>`;
+      grid.insertBefore(cell, addCell);
+    });
+    e.target.value = '';
+  }
+
+  /* ── ADD TO STRIP ── */
+  function addToStrip(e) {
+    const track = document.getElementById('galleryTrack');
+    // duplicate track logic: we'll just add to both halves
+    [...e.target.files].forEach(file => {
+      const url = URL.createObjectURL(file);
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.onclick = () => openLightbox(item);
+      item.innerHTML = `
+        <img src="${url}" alt="">
+        <div class="overlay"><span class="overlay-label" contenteditable="true" onclick="event.stopPropagation()">Our memory</span></div>
+      `;
+      track.appendChild(item);
+    });
+    e.target.value = '';
+  }
+
+  function removeCell(e, btn) {
+    e.stopPropagation();
+    btn.parentElement.remove();
+  }
+
+  /* ── AUTO-DUPLICATE STRIP for seamless loop ── */
+  window.addEventListener('load', () => {
+    const track = document.getElementById('galleryTrack');
+    const clone = track.innerHTML;
+    track.innerHTML += clone;
+  });
+
+  /* ── SHARE ── */
+  function shareOrCopy() {
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: location.href });
+    } else {
+      navigator.clipboard.writeText(location.href).then(() => alert('Link copied!'));
+    }
+  }
+</script>
+</body>
+</html>
